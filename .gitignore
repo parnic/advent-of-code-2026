@@ -1,0 +1,12 @@
+/target
+/.vs/
+*.user
+/bin/
+/obj/
+*.exe
+# personal inputs, puzzle text and the session cookie must never be committed
+inputs/
+puzzles/
+.env
+.env.*
+.session
