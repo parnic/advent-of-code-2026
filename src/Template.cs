@@ -4,7 +4,7 @@ internal class DayTemplate : Day
 {
     internal override void Parse()
     {
-        var lines = Util.Parsing.ReadAllLines($"{GetDay()}");
+        var lines = Util.Parsing.ReadAllLines(GetDay());
     }
 
     internal override string Part1()

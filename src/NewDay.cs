@@ -46,6 +46,24 @@ internal static class NewDay
         Logger.LogLine($"<green>Created {path}<r>");
     }
 
+    // empty files to paste the puzzle's example into: input in NN.example.txt, part 1's answer on the first line of
+    // NN.example.answers.txt and part 2's on the second
+    internal static void CreateExampleStubs(int day)
+    {
+        Directory.CreateDirectory("inputs");
+        foreach (var (name, contents) in new[] { ($"{day:00}.example.txt", ""), ($"{day:00}.example.answers.txt", Environment.NewLine) })
+        {
+            var path = Path.Combine("inputs", name);
+            if (File.Exists(path))
+            {
+                continue;
+            }
+
+            File.WriteAllText(path, contents);
+            Logger.LogLine($"<green>Created {path}<r>");
+        }
+    }
+
     internal static void OpenPuzzle(string url)
     {
         try

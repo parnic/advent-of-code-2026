@@ -112,6 +112,7 @@ if (createDay)
     }
 
     NewDay.CreateFile(newDay);
+    NewDay.CreateExampleStubs(newDay);
     await DownloadInput(newDay);
     if (openBrowser && aoc2026.Util.SiteClient.IsUnlocked(year, newDay))
     {
@@ -151,7 +152,7 @@ foreach (var desiredDay in desiredDays)
     if (example != null)
     {
         var exampleFile = Path.Combine("inputs", $"{day.GetDay()}{example}");
-        if (!File.Exists($"{exampleFile}.txt"))
+        if (!File.Exists($"{exampleFile}.txt") || string.IsNullOrWhiteSpace(File.ReadAllText($"{exampleFile}.txt")))
         {
             Logger.LogLine($"<yellow>No example for day {day.GetDayNum()}.<r> Save it as <cyan>{exampleFile}.txt<r>");
             continue;

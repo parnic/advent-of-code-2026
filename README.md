@@ -26,7 +26,7 @@ dotnet run -- all           # every day, then the tree
 dotnet run -c Release -- 3  # for realistic timings
 ```
 
-To check examples, put expected answers in `inputs/03.example.answers.txt`, part 1 on the first line and part 2 on the second.
+To check examples, put expected answers in `inputs/03.example.answers.txt`, part 1 on the first line and part 2 on the second. Multiple example sets are supported by suffixing "example" with a number, e.g. `inputs/03.example2.txt` and `inputs/03.example2.answers.txt`.
 
 ## AI use
 
