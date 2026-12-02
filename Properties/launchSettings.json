@@ -4,6 +4,10 @@
       "commandName": "Project",
       "commandLineArgs": ""
     },
+    "current day example": {
+      "commandName": "Project",
+      "commandLineArgs": "-example"
+    },
     "all days": {
       "commandName": "Project",
       "commandLineArgs": "all"

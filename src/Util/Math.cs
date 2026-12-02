@@ -44,24 +44,15 @@ public static class Math
         return checked(a / GCD(a, b) * b);
     }
 
-    public static long Modulo(long numer, long denom)
+    public static T Modulo<T>(T numer, T denom) where T : IBinaryInteger<T>
     {
-        // long q = numer / denom;
-        long r = numer % denom;
-        if (r < 0)
+        var r = numer % denom;
+        if (!T.IsNegative(r))
         {
-            if (denom > 0)
-            {
-                // q = q - 1;
-                r = r + denom;
-            }
-            else
-            {
-                // q = q + 1;
-                r = r - denom;
-            }
+            return r;
         }
 
+        r += T.IsNegative(denom) ? -denom : denom;
         return r;
     }
 
