@@ -2,7 +2,10 @@
 
 namespace aoc2026;
 
-internal record DayResult(int Day, TimeSpan ParseTime, PartResult? Part1, PartResult? Part2);
+internal record DayResult(int Day, TimeSpan ParseTime, PartResult? Part1, PartResult? Part2)
+{
+    internal TimeSpan Total => ParseTime + (Part1?.Elapsed ?? default) + (Part2?.Elapsed ?? default);
+}
 
 internal record PartResult(string Answer, TimeSpan Elapsed)
 {

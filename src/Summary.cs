@@ -46,14 +46,14 @@ internal static class Summary
 
     private static List<string> BuildTable(List<DayResult> results)
     {
-        List<string> table = [$"<bold>day{"parse",10}{"part 1",10}{"part 2",10}<r>"];
+        List<string> table = [$"<bold>day{"parse",10}{"part 1",10}{"part 2",10}{"total",10}<r>"];
         foreach (var result in results)
         {
-            table.Add($" <cyan>{result.Day:00}<r>{Cell(result.ParseTime)}{Cell(result.Part1)}{Cell(result.Part2)}");
+            table.Add($" <cyan>{result.Day:00}<r>{Cell(result.ParseTime)}{Cell(result.Part1)}{Cell(result.Part2)}{Cell(result.Total)}");
         }
 
         var answered = results.SelectMany(x => new[] { x.Part1, x.Part2 }).Count(IsAnswered);
-        var total = results.Aggregate(TimeSpan.Zero, (sum, x) => sum + x.ParseTime + (x.Part1?.Elapsed ?? default) + (x.Part2?.Elapsed ?? default));
+        var total = results.Aggregate(TimeSpan.Zero, (sum, x) => sum + x.Total);
         var (elapsed, unit) = total.ConvertToHumanReadable();
         table.Add($"<+white>{answered} {(answered == 1 ? "answer" : "answers")} in {elapsed:N1}{unit}<r>");
         return table;
